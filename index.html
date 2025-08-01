@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /> -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <div class="sideMenu position-fixed d-flex align-content-center z-3 min-vh-100 left-0">
+      <div class="upper min-vh-100 d-flex align-items-start justify-content-between flex-column p-4 bg-white ">
+        <ul class="list-unstyled ">
+       <li>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <a href="#" class="text-decoration-none text-white p-1">Search</a></li>
+       <li>
+        <i class="fa-solid fa-layer-group"></i>
+        <a href="#" class="text-decoration-none text-white">Categories</a></li>
+       <li>
+        <i class="fa-solid fa-earth-americas"></i>
+        <a href="#" class="text-decoration-none text-white">Area</a></li>
+       <li>
+        <i class="fas fa-utensils"></i>
+        <a href="#" class="text-decoration-none text-white">Ingredients</a></li>
+       <li>
+        <i class="fa-solid fa-share-nodes"></i>
+        <a href="#" class="text-decoration-none text-white">Contact Us</a></li>
+      </ul>
+      <div class="icons ">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-solid fa-globe"></i>
+        <p>Copyright Â© 2019 All Rights Reserved.</p>
+      </div>
+      </div>
+
+      <div class="openNav bg-white d-flex align-items-center justify-content-between flex-column p-3 shadow-lg">
+        <img src="./images/logo.png" class="img pt-3" alt="">
+        <div class="open">
+             <i class="fa-solid open-close-icon fa-align-justify fa-2x "></i>
+            <!-- <i class="fa-solid fa-xmark fa-2x"></i> -->
+
+             
+        </div>
+            <div class="icon d-flex flex-column pb-3">
+             <i class="fa-solid fa-globe"></i>
+             <i class="fa-solid fa-share-nodes pt-1"></i>
+
+            </div>
+        </div>
+      
+    </div>
+
+
+
+<div class="loading">
+  <span class="loader"></span>
+</div>
+
+
+
+     <section id="homeMeals" class="bg-black">
+      <div class="container py-5">
+       <div id="meals" class="row g-4">
+       </div>
+     </div>
+     </section>
+
+
+
+
+
+   
+        <!-- ---------------- search  ------------------ -->
+
+<section id="searchSection" class="d-none min-vh-100 bg-black">
+  <div class="container py-5 d-flex gap-3 align-items-center justify-content-center">
+    <input id="searchByName" type="text" placeholder="Search By Name">
+    <input id="searchByLetter" type="text" placeholder="Search By First Letter" >
+  </div>
+
+  <div class="container py-4"> 
+    <div id="searchResults" class="row g-4"></div>
+  </div>
+</section>
+
+<section id="DetailsSection" class="d-none container py-4 bg-black min-vh-100">
+</section>
+
+     
+
+        <!-- ---------------- Category --------------------- -->
+ <section>
+<div class="container">
+    <div id="categoriesSection" class="row d-none g-4 bg-black"></div>
+    <div id="categoryMeals" class="row d-none g-4 bg-black"></div>
+    <div id="detailsSection" class="container d-none bg-black"></div>
+</div>
+   
+ </section>
+
+
+ <div class="row"></div>
+        <!-- ---------------- Area --------------------- -->
+   <div id="areaSection" class="row d-none g-4 bg-black py-5 "></div>
+
+        <!-- ---------------- Ingredients --------------------- -->
+   <div id="ingredientsSection" class="row d-none g-4 bg-black p-5"></div>
+
+
+           <!-- ---------------- Contact Us --------------------- -->
+
+  <section id="contactSection" class="min-vh-100 d-flex align-items-center justify-content-center d-none">
+    <div class="container">
+      <form id="contactForm" class="row g-4 w-75 m-auto">
+
+        <div class="col-md-6">
+          <input oninput="validationInput(this,'nameAlert')" type="text" id="nameInput" class="form-control" placeholder="Enter Your Name">
+          <p class="text-danger d-none" id="nameAlert">Special characters and numbers not allowed</p>
+        </div>
+
+        <div class="col-md-6">
+          <input oninput="validationInput(this,'emailAlert')" type="email" id="emailInput" class="form-control" placeholder="Enter Your Email">
+          <p class="text-danger d-none" id="emailAlert">Email not valid *exemple@yyy.zzz</p>
+        </div>
+
+        <div class="col-md-6">
+          <input oninput="validationInput(this,'phoneAlert')" type="text" id="phoneInput" class="form-control" placeholder="Enter Your Phone">
+          <p class="text-danger d-none" id="phoneAlert">Enter valid Phone Number</p>
+        </div>
+
+        <div class="col-md-6">
+          <input oninput="validationInput(this,'ageAlert')" type="number" id="ageInput" class="form-control" placeholder="Enter Your Age">
+          <p class="text-danger d-none" id="ageAlert">Invalid age</p>
+        </div>
+
+        <div class="col-md-6">
+          <input oninput="validationInput(this,'passwordAlert')" type="password" id="passwordInput" class="form-control" placeholder="Enter Your Password">
+          <p class="text-danger d-none" id="passwordAlert">Enter valid password *At least one letter and one number*</p>
+        </div>
+
+        <div class="col-md-6">
+          <input oninput="validationInput(this,'repasswordAlert')" type="password" id="repasswordInput" class="form-control" placeholder="Re-enter Password">
+          <p class="text-danger d-none" id="repasswordAlert">Passwords do not match</p>
+        </div>
+
+        <div class="text-center">
+          <button id="submitBtn" type="submit" class="btn btn-primary mt-4 px-5" disabled>Submit</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+
+
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/jquery-3.7.1.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
